@@ -3,6 +3,26 @@
 Newest first. Dated state of the repository: what was measured and where the evidence is.
 Rules live in the guides and in `.woodpecker/`, not here.
 
+## 2026-12-01 — Second dependency wave, makeup_html 1.0 by override (EXO-5, KRF-923)
+
+- `mix.lock`: phoenix_live_view 1.2.14 → 1.2.15, ex_doc 0.40.4 → 0.40.5.
+  `storybook/mix.lock`: phoenix_live_view 1.2.15, mdex 0.14.7 → 0.15.0 and mdex_native
+  0.3.2 → 0.3.5 (mdex 0.14.7 carries EEF-CVE-2026-135775, so `main`'s storybook
+  `mix hex.audit` is red until this lands), makeup_html 0.2.0 → 1.0.0.
+- makeup_html goes in with `override: true` in `storybook/mix.exs`: phoenix_storybook 1.5.0,
+  its latest release, still pins `~> 0.2.0`. It calls only `HTMLLexer.lex/1` and
+  `Makeup.Registry.register_lexer/2`, which 1.0 keeps, and makeup_eex 2.0.2 accepts `~> 1.0`.
+  Measured on the NUC with the same script against both versions: the storybook source
+  render (`CodeRenderer.render_source/1`) gives the identical token set; the HTML lexer
+  under 1.0 gives the same tags, attributes and strings and two finer tokens: a comment is
+  `cm` instead of `c`, and `&amp;` is its own `ni` (entity) instead of part of the text.
+  Drop the override once phoenix_storybook allows 1.0.
+- Proof on the NUC (`test-nuc --korak test`, no full suite and no visual regression run, by
+  the owner's order): the step's own `mix hex.audit` in both projects (clean), `mix format
+  --check-formatted`, `mix compile --warnings-as-errors`, `deps.unlock --check-unused` in
+  both, storybook `assets.build` + `compile --warnings-as-errors`, storybook tests
+  `asset_watcher_test`, `release_distribution_test`, `not_found_test`: 17 tests, 0 failures.
+
 ## 2026-11-20 — phoenix 1.8.17, phoenix_live_view 1.2.14 in both locks (EXO-4, KRF-822)
 
 - `mix.lock` and `storybook/mix.lock`: `phoenix` 1.8.16 → 1.8.17 (CVE-2026-129344: an

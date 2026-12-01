@@ -28,6 +28,11 @@ defmodule ExoUI.Storybook.MixProject do
       {:phoenix_live_view, "~> 1.2"},
       {:phoenix_live_reload, "~> 1.6"},
       {:phoenix_storybook, "~> 1.5"},
+      # phoenix_storybook 1.5.0 (its latest) pins `~> 0.2.0`; it only calls the Makeup lexer
+      # behaviour (`HTMLLexer.lex/1`, `Makeup.Registry.register_lexer/2`), which 1.0 keeps, and
+      # makeup_eex 2.0.2 already accepts `~> 1.0` (EXO-5). Drop the override once
+      # phoenix_storybook allows 1.0.
+      {:makeup_html, "~> 1.0", override: true},
       {:esbuild, "~> 0.10", runtime: false},
       {:jason, "~> 1.4"},
       {:bandit, "~> 1.10"}
