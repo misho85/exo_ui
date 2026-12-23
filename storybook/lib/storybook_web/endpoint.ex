@@ -29,7 +29,14 @@ defmodule ExoUI.Storybook.Web.Endpoint do
   end
 
   plug Plug.RequestId
-  plug Plug.Parsers, parsers: [:urlencoded, :multipart, :json], json_decoder: Jason
+  plug Plug.Parsers,
+    parsers: [
+      :urlencoded,
+      {:multipart, length: 1_000_000, file_length: 1_000_000},
+      {:json, length: 1_000_000}
+    ],
+    json_decoder: Jason
+
   plug Plug.MethodOverride
   plug Plug.Head
   plug Plug.Session, @session_options

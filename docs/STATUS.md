@@ -3,6 +3,12 @@
 Newest first. Dated state of the repository: what was measured and where the evidence is.
 Rules live in the guides and in `.woodpecker/`, not here.
 
+## 2026-12-23 — plug 1.21.0 (KRF-1057)
+
+- EEF-CVE-2026-155471: `Plug.Upload` left its temporary files readable by every user of the
+  machine. 1.20.6 → 1.21.0.
+- Both lock files. The storybook's endpoint names its body limits (1 MB each).
+
 ## 2026-12-01 — Second dependency wave, makeup_html 1.0 by override (EXO-5, KRF-923)
 
 - `mix.lock`: phoenix_live_view 1.2.14 → 1.2.15, ex_doc 0.40.4 → 0.40.5.
