@@ -24,6 +24,10 @@ when:
 
 steps:
   - name: test
+    # Full suite: only by hand on the owner's order (KRF-1084). `test-nuc` reads this step for targeted runs.
+    when:
+      - event: manual
+        evaluate: 'PUN_SUITE == "1"'
     # The Dockerfile's builder image, so ExUnit compiles on the compiler production builds
     # with (storybook/test/storybook_web/release_distribution_test.exs holds it).
     image: hexpm/elixir:1.19.5-erlang-28.4.1-ubuntu-noble-20260217
