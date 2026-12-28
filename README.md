@@ -5,7 +5,7 @@ Headless Phoenix LiveView component library with a default CSS theme.
 > **Status:** first public pre-1.0 release (`0.1.0`). APIs may still change in
 > future pre-1.0 releases.
 
-- **Live Storybook:** https://exo-ui.krafter.dev
+- **Storybook:** [run it locally](#storybook)
 - **Source:** https://github.com/misho85/exo_ui
 - **License:** MIT
 
@@ -25,7 +25,7 @@ in your own stylesheet and keep only the markup.
 
 - **Broad surface.** 60+ components across Core, Form, Overlay, Feedback, Data
   display, Charts and Layouts. Full list in the
-  [Storybook](https://exo-ui.krafter.dev).
+  [Storybook](#storybook).
 - **Token-driven theme.** Colors, radii and typography are CSS variables
   (`--exo-*`). Dark mode is shipped; any theme is a token override away.
 - **Headless when you want it.** Markup and behavior are decoupled from the
@@ -262,8 +262,8 @@ Official support policy:
 
 ## Storybook
 
-The full Storybook app lives under [`storybook/`](storybook/) and powers the
-public preview at https://exo-ui.krafter.dev. To run it locally:
+The full Storybook app lives under [`storybook/`](storybook/). To run it
+locally:
 
 ```sh
 cd storybook
