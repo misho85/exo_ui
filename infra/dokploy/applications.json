@@ -12,7 +12,7 @@
       "dockerfile": "Dockerfile",
       "dockerContextPath": ".",
       "dockerBuildStage": "final",
-      "autoDeploy": true,
+      "autoDeploy": false,
       "triggerType": "push",
       "watchPaths": [
         "lib/{**,**/.*,**/.*/**}",
