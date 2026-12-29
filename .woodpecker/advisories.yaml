@@ -21,9 +21,9 @@
 # that filters the workflow out (no pipeline at all), a missing secret and a dead agent
 # all look like silence; a run that alarms when it fails could not report any of those.
 #
-# The schedule lives in Woodpecker (cron `advisories`, branch `main`, 09–11 UTC), the push
-# URL in the repo secret `advisories_heartbeat_url` (event `cron` only, so no PR ever sees
-# it). `test/advisories_schedule_test.sh` holds this shape.
+# The schedule lives in Woodpecker (cron `advisories`, `0 9 * * *` Europe/Belgrade, branch
+# `main`), the push URL in the repo secret `advisories_heartbeat_url`
+# (event `cron` only, so no PR ever sees it). `test/advisories_schedule_test.sh` holds this shape.
 when:
   - event: cron
     cron: advisories
