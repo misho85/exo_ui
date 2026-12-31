@@ -27,6 +27,10 @@ defmodule ExoUI.Storybook.MixProject do
       {:phoenix_html, "~> 4.3"},
       {:phoenix_live_view, "~> 1.2"},
       {:phoenix_live_reload, "~> 1.6"},
+      # phoenix_storybook renders its guides while it compiles, and mdex 0.16 takes its parser
+      # from a package phoenix_storybook does not list, so Mix hides it at that moment. Drop
+      # the line once phoenix_storybook lists a parser (KRF-1511).
+      {:mdex, "~> 0.15.0"},
       {:phoenix_storybook, "~> 1.5"},
       # phoenix_storybook 1.5.0 (its latest) pins `~> 0.2.0`; it only calls the Makeup lexer
       # behaviour (`HTMLLexer.lex/1`, `Makeup.Registry.register_lexer/2`), which 1.0 keeps, and
