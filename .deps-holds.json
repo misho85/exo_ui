@@ -2,7 +2,7 @@
 	"holds": [
 		{
 			"package": "mdex",
-			"blocked": "0.16.1",
+			"blocked": "0.16.2",
 			"by": "phoenix_storybook",
 			"by_version": "1.5.0",
 			"reason": "storybook only. phoenix_storybook 1.5.0 (its newest) renders its guides while it compiles, and mdex 0.16 takes its parser from a package phoenix_storybook does not list, so Mix hides it at that moment and the compile fails (\"MDEx needs a parser\").",
@@ -10,7 +10,7 @@
 		},
 		{
 			"package": "mdex_native",
-			"blocked": "0.5.1",
+			"blocked": "0.5.2",
 			"by": "phoenix_storybook",
 			"by_version": "1.5.0",
 			"reason": "storybook only. mdex_native 0.5 works with mdex 0.16 or later, and mdex is held at 0.15 (see above).",
